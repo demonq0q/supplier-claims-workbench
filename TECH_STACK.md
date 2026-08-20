@@ -6,11 +6,12 @@
 
 | 层级 | 技术/服务 | 版本 | 用途 | 决策状态 |
 |---|---|---|---|---|
-| 版本控制 | Git | 2.55.0.windows.3；默认分支 `main` | 增量变更、审计与回退 | 已建立首次基线提交 |
-| 运行环境 | Node.js | 24.19.0（工作区 bundled runtime） | Web、worker、测试 | 已确认可用 |
-| 包管理器 | pnpm | 11.19.0（工作区 bundled runtime） | 依赖、脚本、锁文件 | 已确认可用 |
-| Web | Next.js App Router + TypeScript | 脚手架时安装当前 stable 并锁定 lockfile | UI、Server Components、Route Handlers/Server Actions | 推荐 |
-| UI | React + Tailwind CSS | 随 Next.js/脚手架锁定 | 桌面工作台与响应式 intake | 推荐 |
+| 版本控制 | Git | 2.55.0.windows.3；默认分支 `main`；远程 `origin` | 增量变更、审计与回退 | 模块级提交/推送门禁已启用 |
+| 运行环境 | Node.js | 22.23.1（当前终端） | Web 与检查 | 已验证可用 |
+| 包管理器 | pnpm | 11.22.0 | 依赖、脚本、锁文件 | 已锁定 `packageManager` |
+| Web | Next.js App Router + TypeScript | Next.js 16.3.1；TypeScript 5.9.3 | UI 与当前静态 Server Components | 已建立运行基线 |
+| UI | React + Tailwind CSS | React 19.2.8；Tailwind CSS 4.3.3 | 桌面工作台与响应式 Web | 已建立 App Shell |
+| 代码检查 | ESLint + `eslint-config-next` | 9.39.5；16.3.1 | Next.js/TypeScript 静态检查 | 已启用 |
 | 数据库/Auth/Storage | Supabase Postgres/Auth/Private Storage | 托管或本地；版本随项目配置锁定 | tenant 数据、RLS、私有文件 | 推荐，pilot 前验证 |
 | 核心规则 | 纯 TypeScript domain package + Zod | 锁定版本 | 金额、数量、证据、状态机、输入校验 | 已确认方向 |
 | 异步处理 | Node worker + Postgres jobs table | 首版最小实现 | 文档 extraction，不占用 Web 请求 | 推荐 |
@@ -26,43 +27,46 @@
 
 ```text
 supplier-claims-workbench/
-├─ app/                    # Next.js routes/pages（实现后）
-├─ components/             # UI components（实现后）
-├─ lib/                    # server/client adapters（实现后）
-├─ packages/claim-engine/  # 纯规则与状态机（实现后）
-├─ worker/                 # extraction worker（实现后）
-├─ supabase/               # migrations/seed/RLS（实现后）
-├─ tests/                  # unit/integration（实现后）
-├─ e2e/                    # Playwright（实现后）
-├─ fixtures/               # 合成案例与 mock extraction（实现后）
-└─ docs/                   # 决策、规格、架构、计划、演示
+├─ app/                    # 已实现：根布局、中文版 App Shell 与全局样式
+├─ docs/                   # 决策、规格、架构、计划、演示与视觉概念
+├─ package.json            # 当前 Web 脚本与锁定依赖
+├─ pnpm-lock.yaml          # 可复现依赖锁文件
+└─ tsconfig.json           # 严格 TypeScript 配置
 ```
+
+`components/`、`lib/`、`packages/claim-engine/`、`worker/`、`supabase/`、`tests/`、`e2e/` 和 `fixtures/` 仍是计划目录；按单功能增量规则，在对应功能进入当前迭代前不提前创建。
 
 ## 本地运行
 
 ### 前置条件
 
 - Windows 11 或受支持的 Linux/macOS。
-- Node.js 24.19.0、pnpm 11.19.0；脚手架时写入 `.nvmrc`/`package.json` engines/packageManager。
+- Node.js ≥20.9.0；本次已用 22.23.1 验证。pnpm 使用 11.22.0。
 - 无付费服务模式不需要 Supabase Cloud 或模型 API。
 
 ### 安装
 
-```text
-尚未脚手架；用户确认后由 `technical-implementation` 阶段用 pnpm 生成并验证命令。
+```bash
+pnpm install
 ```
 
 ### 启动
 
-```text
-计划命令：`pnpm dev` 启动 Web，`pnpm worker` 启动 mock/real extraction worker。当前尚不可运行。
+```bash
+pnpm dev
 ```
+
+浏览器打开 `http://localhost:3000`。当前只有中文版 App Shell；尚无 worker 或业务流程。
 
 ### 测试与检查
 
-```text
-计划命令：`pnpm test`、`pnpm test:e2e`、`pnpm lint`、`pnpm typecheck`。当前尚未实现。
+```bash
+pnpm lint
+pnpm typecheck
+pnpm build
 ```
+
+以上三个命令已通过。单元测试与 E2E（端到端测试）尚未引入；等首个可测试业务功能进入当前迭代时再增加。
 
 ## 配置与密钥
 
@@ -96,3 +100,4 @@ supplier-claims-workbench/
 | 2026-08-20 | Supabase Postgres/Auth/Private Storage | Firebase、独立 Postgres+S3、自建全套 | 小团队低运维，并可用 RLS/私有存储；仍保留本地 mock | 推荐，pilot 前安全验证 |
 | 2026-08-20 | Mock-first extractor + provider adapter | 首日接真实 LLM/OCR | 先证明业务闭环和确定性正确性，避免数据/成本阻塞 | 已确认 |
 | 2026-08-20 | UI 简体中文优先，domain/API 英文 | 首版双语、全中文代码标识 | 减少首版 i18n 范围，同时保持工程接口稳定 | 已确认 |
+| 2026-08-20 | Next.js 16.3.1 App Router 静态 App Shell | 一次性生成完整业务后台 | 先验证最小工具链和响应式视觉骨架，避免提前实现未授权业务功能 | 已实现并验证 |

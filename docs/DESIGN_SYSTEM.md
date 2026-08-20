@@ -1,6 +1,6 @@
 # ClaimLoop 设计系统与实现清单
 
-状态：中文版视觉概念 v1，等待用户确认  
+状态：中文版视觉概念 v1 为当前方向；App Shell 部分已实现并完成浏览器 QA，完整业务界面待后续增量
 当前桌面概念：[`concepts/claimloop-desktop-zh-v1.png`](concepts/claimloop-desktop-zh-v1.png)  
 当前手机概念：[`concepts/claimloop-mobile-intake-zh-v1.png`](concepts/claimloop-mobile-intake-zh-v1.png)  
 历史英文概念：`claimloop-desktop-v1.png`、`claimloop-mobile-intake-v1.png`
@@ -154,6 +154,14 @@
 10. 核心交互状态真实变化。
 
 最终 handoff 必须对概念图和浏览器截图各执行 `view_image`，并写 fidelity ledger。
+
+### 8.1 App Shell 实现记录（2026-08-20）
+
+- 已对齐：纯白背景、约 192px 深海军蓝侧栏、中文品牌/标题、开放式四项指标条、细分隔线、安全页脚与桌面信息密度。
+- 响应式结果：390px 下仅保留当前导航，指标变为 2×2；实测 `scrollWidth = 390`，无横向滚动。
+- 有意未实现：搜索、筛选、新建按钮、状态标签、索赔表格、右侧 inspector、用户菜单、图标和手机 intake 表单；这些不属于本次 App Shell 增量。
+- 数据策略：指标展示 `—`，避免在尚无业务数据层时伪造金额或笔数。
+- 验证证据：生产模式 1280×720 与 390×844 截图均已和当前概念图通过 `view_image` 对照；浏览器无生产日志。
 
 ## 9. Image Gen 生成记录
 
