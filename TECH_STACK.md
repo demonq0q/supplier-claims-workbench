@@ -15,7 +15,7 @@
 | 数据库/Auth/Storage | Supabase Postgres/Auth/Private Storage | 托管或本地；版本随项目配置锁定 | tenant 数据、RLS、私有文件 | 推荐，pilot 前验证 |
 | 核心规则 | 纯 TypeScript domain package + Zod | 锁定版本 | 金额、数量、证据、状态机、输入校验 | 已确认方向 |
 | 异步处理 | Node worker + Postgres jobs table | 首版最小实现 | 文档 extraction，不占用 Web 请求 | 推荐 |
-| 单元/集成测试 | Vitest | 脚手架时锁定 | claim engine 和 repository contract | 推荐 |
+| 单元/集成测试 | Node.js 内置测试运行器 | Node.js 22.6+ | 当前短缺计算器测试；后续评估是否引入更完整的测试框架 | 已确认并使用 |
 | E2E | Playwright | 脚手架时锁定 | 桌面/手机、错误/降级主流程 | 推荐 |
 | AI/OCR | `DocumentExtractor` adapter | Mock 为默认；真实 provider 后选 | 可替换字段提取，不进入核心规则 | 已确认方向 |
 
@@ -28,20 +28,21 @@
 ```text
 supplier-claims-workbench/
 ├─ app/                    # 已实现：根布局、中文版 App Shell 与全局样式
+├─ packages/claim-engine/  # 已实现：短缺数量/金额纯函数与 Node 内置测试
 ├─ docs/                   # 决策、规格、架构、计划、演示与视觉概念
 ├─ package.json            # 当前 Web 脚本与锁定依赖
 ├─ pnpm-lock.yaml          # 可复现依赖锁文件
 └─ tsconfig.json           # 严格 TypeScript 配置
 ```
 
-`components/`、`lib/`、`packages/claim-engine/`、`worker/`、`supabase/`、`tests/`、`e2e/` 和 `fixtures/` 仍是计划目录；按单功能增量规则，在对应功能进入当前迭代前不提前创建。
+`components/`、`lib/`、`worker/`、`supabase/`、`tests/`、`e2e/` 和 `fixtures/` 仍是计划目录；按单功能增量规则，在对应功能进入当前迭代前不提前创建。当前 `packages/claim-engine/` 只包含短缺计算器，不代表完整 claim engine 已完成。
 
 ## 本地运行
 
 ### 前置条件
 
 - Windows 11 或受支持的 Linux/macOS。
-- Node.js ≥20.9.0；本次已用 22.23.1 验证。pnpm 使用 11.22.0。
+- Node.js ≥22.6.0；本次已用 22.23.1 验证。pnpm 使用 11.22.0。
 - 无付费服务模式不需要 Supabase Cloud 或模型 API。
 
 ### 安装
@@ -56,7 +57,7 @@ pnpm install
 pnpm dev
 ```
 
-浏览器打开 `http://localhost:3000`。当前只有中文版 App Shell；尚无 worker 或业务流程。
+浏览器打开 `http://localhost:3000`。当前 UI 仍只有中文版 App Shell；短缺计算器是独立纯函数，尚无 worker 或业务流程。
 
 ### 测试与检查
 
@@ -64,9 +65,10 @@ pnpm dev
 pnpm lint
 pnpm typecheck
 pnpm build
+pnpm test
 ```
 
-以上三个命令已通过。单元测试与 E2E（端到端测试）尚未引入；等首个可测试业务功能进入当前迭代时再增加。
+`pnpm test` 已通过 7 项短缺计算规则与边界测试；App Shell 的 `pnpm lint`、`pnpm typecheck` 和 `pnpm build` 在上一已提交模块通过。本次没有修改 `app/`，但一次被取消的本地强制安装造成被忽略的依赖链接不完整，因此本轮不将全项目工具链复测误报为已通过。E2E（端到端测试）尚未引入。
 
 ## 配置与密钥
 

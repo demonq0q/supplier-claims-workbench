@@ -1,6 +1,6 @@
 # 14 天实施计划
 
-状态：等待用户确认方案后执行。  
+状态：按用户确认的单功能增量执行；当前短缺计算器已编码、通过内置测试并完成本地提交，等待用户指定下一个单一功能。
 原则：每一阶段必须有运行/测试证据，不能用页面截图替代正确性。
 
 ## 执行方式（2026-08-20 起生效）
@@ -13,6 +13,26 @@
 - 每个功能完成后先遍历项目，确认构建产物、依赖、缓存、日志、密钥和临时文件被正确忽略；只提交必要源码、测试、配置、锁文件、文档与设计资产。
 - 每个功能使用对应任务说明的本地 Git commit；Codex 报告分支和 SHA，远程推送由用户负责。
 - 下一功能只有在用户明确指定，且上一功能本地提交门禁通过后才启动。
+
+## 当前增量记录：短缺索赔金额确定性计算器
+
+### 已实现
+
+- 输入 `orderedQuantity`、`receivedQuantity`、`unitCostCents`（整数分）。
+- 计算 `shortageQuantity = orderedQuantity - receivedQuantity`。
+- 计算 `claimAmountCents = shortageQuantity × unitCostCents`。
+- 非负安全整数输入校验；`receivedQuantity > orderedQuantity` 报错。
+- Node 内置测试覆盖正常值、零值、非法负数/小数/超安全整数及实收超过订购。
+
+### 本次明确不做
+
+- 不做 UI、数据库、OCR/LLM、损坏、重复、证据、状态、审批、worker 或外部系统集成。
+- `receivedQuantity > orderedQuantity` 仅作为错误返回，不提前设计或实现异常工作流。
+
+### 当前验证状态
+
+- `pnpm test` 已实际通过 7 项测试。
+- 新增源码已完成独立 TypeScript 检查；完整 Web 工具链在本次被中断的本地依赖恢复后重新运行，不能用历史 App Shell 结果替代。
 
 ## 阶段 1：运行基线与接口契约（Day 1–2）
 

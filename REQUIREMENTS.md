@@ -19,6 +19,18 @@
 
 ## 范围
 
+### 当前增量：短缺索赔金额确定性计算器
+
+本次只实现一个纯函数及其边界测试，不扩展到 Web 表单或完整 claim 流程。
+
+- 输入：`orderedQuantity`、`receivedQuantity`、`unitCostCents`（整数分）。
+- 输出：`shortageQuantity = orderedQuantity - receivedQuantity` 与 `claimAmountCents = shortageQuantity × unitCostCents`。
+- 输入校验：三个值必须是非负安全整数；`receivedQuantity > orderedQuantity` 返回错误。
+- 测试：使用 Node 内置测试运行器覆盖正常短缺、无短缺、零单位成本、非法负数/小数/超安全整数和实收超过订购。
+- 当前不做：UI、数据库、OCR/LLM、损坏、重复、证据、状态、审批、外部系统和自动发送。
+
+测试不需要额外测试依赖；`pnpm test` 已实际通过 7 项当前规则与边界测试。
+
 ### 本阶段必须包含
 
 - Web case list/dashboard，能按状态和金额查看合成 claim。
@@ -48,7 +60,7 @@
 | FR-001 | 查看 claim 列表与状态汇总 | Must | 待实现 | Given seeded data，进入 `/claims`，能看到至少 ready/missing/submitted/credit-issued/closed 状态和金额 |
 | FR-002 | 新建 shortage/damage/spoilage claim | Must | 待实现 | 选择 fixture 或上传文件并填写最小字段后创建 draft case |
 | FR-003 | Mock document extraction | Must | 待实现 | 无 API key 时从 fixture JSON 返回字段、source reference、confidence；失败可重试/人工录入 |
-| FR-004 | 确定性数量/金额/重复校验 | Must | 待实现 | 20 个测试覆盖数量差、金额、单位、重复和空值；相同输入结果一致 |
+| FR-004 | 确定性数量/金额/重复校验 | Must | 部分实现：仅短缺数量/金额与输入边界（7 项测试通过） | 当前覆盖三个输入字段、整数分金额和实收超过订购错误；重复校验及完整 claim schema 仍待实现 |
 | FR-005 | Evidence readiness gate | Must | 待实现 | 缺关键证据时不可进入 ready；unknown policy 进入 expert-review |
 | FR-006 | 人工修正与审批 | Must | 待实现 | 用户修改字段、批准或驳回后，旧值/新值/用户/时间写入 audit event |
 | FR-007 | Claim package 导出 | Must | 待实现 | 仅 approved case 可生成 PDF/HTML package；不会发送外部消息 |
@@ -71,7 +83,7 @@
 | NFR-005 | 降级 | 无模型/数据库云服务时可用本地 mock 完成 Demo | 本地运行验证 | 待实现 |
 | NFR-006 | 性能 | 不含异步 extraction，核心页面本地交互 <2 秒；长任务不阻塞请求 | Playwright/日志 | 待实现 |
 | NFR-007 | 可访问性 | 键盘可操作、表单有 label、错误不只靠颜色 | 自动+人工检查 | 待实现 |
-| NFR-008 | 测试 | ≥20 规则单测、≥5 E2E 主/错流程、桌面和手机视口 | Vitest/Playwright | 待实现 |
+| NFR-008 | 测试 | ≥20 规则单测、≥5 E2E 主/错流程、桌面和手机视口 | Node test/Playwright | 当前仅有短缺计算 Node 测试；完整目标待实现 |
 | NFR-009 | 本地化 | 首版所有用户可见主流程文案为简体中文；内部状态枚举、API 和代码标识保持英文 | 文案锁 + E2E copy check | 待实现 |
 
 ## 数据与隐私
