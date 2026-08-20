@@ -6,7 +6,7 @@
 
 | 层级 | 技术/服务 | 版本 | 用途 | 决策状态 |
 |---|---|---|---|---|
-| 版本控制 | Git | 2.55.0.windows.3；默认分支 `main`；远程 `origin` | 增量变更、审计与回退 | 模块级提交/推送门禁已启用 |
+| 版本控制 | Git | 2.55.0.windows.3；默认分支 `main`；远程 `origin` | 增量变更、审计与回退 | 模块级门禁已启用；推送等待 GitHub 重新认证 |
 | 运行环境 | Node.js | 22.23.1（当前终端） | Web 与检查 | 已验证可用 |
 | 包管理器 | pnpm | 11.22.0 | 依赖、脚本、锁文件 | 已锁定 `packageManager` |
 | Web | Next.js App Router + TypeScript | Next.js 16.3.1；TypeScript 5.9.3 | UI 与当前静态 Server Components | 已建立运行基线 |

@@ -80,7 +80,7 @@
 - 尚未通过真实客户访谈、20 个案例或 2 个付费 pilot；本项目当前是有证据的产品假设，不是已验证 PMF。
 - Butter、Northline 等存在相邻/部分直接竞争，必须用更窄的 distributor→upstream supplier→posted AP credit 闭环区别。
 - 真实食品 claim 文件可能包含商业敏感数据；生产 pilot 前必须完成 tenant isolation、私有存储、审计和删除流程。
-- 当前 `origin` 与功能分支 upstream 已配置；中文版 Web 基线推送成功前不开始下一功能。
+- 当前 `origin` 与功能分支 upstream 已配置，但本机 GitHub token 已失效，`git push` 因缺少有效凭据失败；重新认证并推送成功前不开始下一功能。
 
 ## 下一步
 

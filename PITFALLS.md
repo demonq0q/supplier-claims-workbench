@@ -15,6 +15,19 @@
 - 验证：待实现阶段验证。
 - 是否升级到全局：否；当前项目特定。
 
+### PP-20260820-002：远程存在但本地 GitHub 凭据已失效
+
+- 日期：2026-08-20
+- 状态：待解决
+- 环境/版本：Windows、Git 2.55.0.windows.3、GitHub CLI。
+- 触发条件：模块提交后向 HTTPS `origin` 执行 `git push`。
+- 症状：Git 返回 `SEC_E_NO_CREDENTIALS`；`gh auth status` 显示当前账号 token 无效，GitHub API 返回 401。
+- 根因：本机保存的 GitHub CLI 凭据已失效；代码、分支和远端引用本身没有冲突。
+- 解决：通过 `gh auth login -h github.com` 的安全交互流程重新认证，随后重新执行 `git push`；不得在聊天、文档或仓库中粘贴 token。
+- 预防：每个模块提交前同时检查 `git remote -v` 与 `gh auth status`，避免在提交后才发现推送凭据失效。
+- 验证：待重新认证后，以 `git push` 成功、upstream SHA 与本地 `HEAD` 一致为完成证据。
+- 是否升级到全局：否；当前仅有本项目一次触发证据。
+
 ## 新条目模板
 
 ```markdown

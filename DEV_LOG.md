@@ -8,8 +8,8 @@
 - 变更：更新 `PROJECT.md`、`SOP.md` 和实施计划；规定按证据维护 `.gitignore`、精确暂存、模块级 commit、远端 push 验证和失败停止条件。
 - 验证：遍历除 `.git/`、第三方依赖内容和构建内容外的项目文件；`git clean -ndX` 仅显示 `.next/`、`node_modules/`、`next-env.d.ts`、`tsconfig.tsbuildinfo`，均已被现有 `.gitignore` 覆盖；必要源码、配置、锁文件、文档和概念图保持可提交；`pnpm lint`、`pnpm typecheck`、`pnpm build` 再次通过。
 - 决策：不添加不存在的缓存模式，不使用 `git add .`/`git add -A`；当前模块在 `feat/chinese-web-baseline` 分支提交。
-- 风险/阻塞：初次审计时未发现 remote；提交前复核已确认 `origin` 与当前功能分支 upstream 存在。当前仅剩提交和推送验证，成功前不得开始短缺索赔金额规则。
-- 下一步：完成当前模块提交并推送 `feat/chinese-web-baseline`，确认远端 commit 后进入下一功能。
+- 风险/阻塞：当前模块已提交为 `e0ce132 feat: establish Chinese web app shell`；`git push` 因 Windows HTTPS 通道没有可用凭据而失败，`gh auth status` 进一步确认 `demonq0q` 的 token 已失效。推送成功前不得开始短缺索赔金额规则。
+- 下一步：用户通过安全的 GitHub 登录流程重新认证后，推送 `feat/chinese-web-baseline`；确认远端 commit 后进入下一功能。
 - 知识沉淀：新增项目专属版本控制门禁；本次暂不升级为全局规则。
 
 ## 2026-08-20：建立中文版 Next.js Web 运行基线
